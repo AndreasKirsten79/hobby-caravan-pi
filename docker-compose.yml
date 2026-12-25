@@ -10,8 +10,10 @@ services:
     networks:
       - caravan
     ports:
-      - "1883:1883"
-      - "9001:9001"
+      # Nur vom Pi selbst erreichbar, da der Broker keine Anmeldung verlangt.
+      # Vor einer Freigabe ins Netz (z.B. für Shelly) erst Passwortschutz einrichten!
+      - "127.0.0.1:1883:1883"
+      - "127.0.0.1:9001:9001"
     volumes:
       - /opt/caravan-data/mosquitto/data:/mosquitto/data
       - /opt/caravan-data/mosquitto/log:/mosquitto/log
